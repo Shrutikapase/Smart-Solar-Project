@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Solar Savings Analytics</h1>
+
+<div class="card">
+<h3>Total Savings</h3>
+<p>₹30,000 saved in last 12 months</p>
+</div>
+
+<div class="card">
+<h3>Payback Period</h3>
+<p>5.2 Years</p>
+</div>
+
+<div class="card">
+<h3>Lifetime Savings</h3>
+<p>₹6,50,000 (Estimated)</p>
+</div>
+
+<canvas id="savingsChart"></canvas>
+
+<script>
+
+const ctx = document.getElementById('savingsChart');
+
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'],
+datasets:[
+{
+label:'Electricity Bill Without Solar',
+data:[3200,3400,3300,3600,3500,3700,3800,3900],
+borderColor:'red',
+backgroundColor:'rgba(255,0,0,0.2)'
+},
+{
+label:'Bill With Solar',
+data:[1500,1400,1300,1200,1100,1000,1000,900],
+borderColor:'green',
+backgroundColor:'rgba(0,255,0,0.2)'
+}
+]
+}
+});
+
+</script>
+
+{% endblock %}
+

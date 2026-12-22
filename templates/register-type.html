@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Account - Smart Solar</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Base Reset & Variables */
+        :root {
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --bg-color: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --orange-icon: #F59E0B;
+            --green-icon: #10B981;
+            --blue-link: #3B82F6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #F0F9FF 0%, #F8FAFC 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+        }
+
+        /* Header / Logo */
+        .header-section {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, #10B981, #F59E0B);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .header-section p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* Cards Layout */
+        .cards-container {
+            display: flex;
+            gap: 2rem;
+            max-width: 900px;
+            width: 100%;
+            padding: 0 1.5rem;
+            box-sizing: border-box;
+        }
+
+        .choice-card {
+            background: var(--card-bg);
+            flex: 1;
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03), 0 4px 10px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.06), 0 8px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Card Elements */
+        .icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .icon-orange { background: var(--orange-icon); }
+        .icon-green { background: var(--green-icon); }
+
+        .choice-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 1rem 0;
+        }
+
+        .choice-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0 0 2rem 0;
+            flex-grow: 1;
+        }
+
+        .action-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .link-blue { color: var(--blue-link); }
+        .link-green { color: var(--green-icon); }
+
+        /* Footer Links */
+        .footer-links {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-links p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links p a {
+            color: var(--blue-link);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--text-main);
+        }
+
+        /* Help Icon */
+        .help-btn {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cards-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-regular fa-sun"></i></div>
+            Smart Solar
+        </div>
+        <h1>Create Your Account</h1>
+        <p>First, tell us about your solar situation</p>
+    </div>
+
+    <div class="cards-container">
+        <a href="register-install.html" class="choice-card">
+            <div class="icon-box icon-orange">
+                <i class="fa-regular fa-sun"></i>
+            </div>
+            <h3>I want to install solar</h3>
+            <p>Discover your home's solar potential, get cost estimates, and find the best solar companies in your area.</p>
+            <span class="action-link link-blue">Get Started &rarr;</span>
+        </a>
+
+        <a href="register-solar.html" class="choice-card">
+            <div class="icon-box icon-green">
+                <i class="fa-regular fa-sun"></i>
+            </div>
+            <h3>I already have solar installed</h3>
+            <p>Track your energy generation, monitor savings, and optimize your solar system performance with advanced analytics.</p>
+            <span class="action-link link-green">Get Started &rarr;</span>
+        </a>
+    </div>
+
+    <div class="footer-links">
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+        <a href="index.html" class="back-link">&larr; Back to home</a>
+    </div>
+
+    <div class="help-btn">?</div>
+
+</body>
+</html>

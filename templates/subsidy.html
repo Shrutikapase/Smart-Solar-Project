@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subsidies & Rebates - SmartSolar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        .app-container { display: flex; height: 100vh; overflow: hidden; background: var(--bg-body); }
+        .sidebar { width: 260px; background: var(--white); border-right: 1px solid var(--light-gray); display: flex; flex-direction: column; padding: 1.5rem; flex-shrink: 0; }
+        
+        /* Navigation Styles */
+        .nav-menu { list-style: none; flex: 1; margin-top: 1rem; }
+        .nav-menu li { margin-bottom: 0.5rem; }
+        .nav-menu a { display: flex; align-items: center; gap: 12px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text-muted); border-radius: var(--radius-md); font-weight: 500; transition: 0.2s; }
+        .nav-menu a:hover, .nav-menu a.active { background: var(--energy-blue); color: var(--white); }
+        
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 2rem; }
+        
+        /* Subsidy Specific Styles */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .subsidy-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--light-gray); padding: 1.5rem; position: relative; overflow: hidden; box-shadow: var(--shadow-sm); transition: 0.3s; }
+        .subsidy-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--energy-blue); }
+        .subsidy-badge { position: absolute; top: 1rem; right: 1rem; background: #D1FAE5; color: #065F46; padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+        .req-list { list-style: none; margin: 1rem 0; font-size: 0.875rem; color: var(--text-muted); }
+        .req-list li { margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .req-list i { color: var(--eco-green); }
+        .btn-secondary { display: block; text-align: center; background: #f3f4f6; color: #374151; padding: 0.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.2s; }
+        .btn-secondary:hover { background: var(--energy-blue); color: white; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <aside class="sidebar">
+      <a href="dashboard.html" class="sidebar-logo" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; text-decoration: none; padding: 10px 0; margin-bottom: 2rem;">
+            <svg width="70" height="70" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="none" stroke="#FF9800" stroke-width="2"/>
+                <path d="M50 50 L2 50 A48 48 0 0 1 98 50 Z" fill="url(#sunGradient)"/>
+                <path d="M50 10 L54 25 L65 15 L62 30 L78 25 L68 38 L88 42 L70 45 L90 55" stroke="white" stroke-width="1.5" fill="none"/>
+                <path d="M50 10 L46 25 L35 15 L38 30 L22 25 L32 38 L12 42 L30 45 L10 55" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="50" y="38" font-family="Arial" font-size="12" font-weight="bold" fill="#1A1A2E" text-anchor="middle">S</text>
+                <path d="M2 50 Q50 40 98 50 L98 60 Q50 50 2 60 Z" fill="#8BC34A"/>
+                <path d="M2 60 A48 48 0 0 0 50 98 A48 48 0 0 0 98 60 Q50 75 2 60 Z" fill="#1A1A2E"/>
+                <path d="M2 65 L35 95 M50 68 V98 M75 65 L65 95 M15 75 Q50 85 85 75 M30 85 Q50 92 70 85" stroke="#3F51B5" stroke-width="1" fill="none"/>
+                <defs>
+                    <linearGradient id="sunGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FFD54F;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#F57C00;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <span style="color: #1A1A2E; font-size: 14px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;">Smart Solar</span>
+                <span style="color: #FF9800; font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-top: -2px;">System</span>
+            </div>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="calculator.html"><i class="fa-solid fa-calculator"></i> Calculator</a></li>
+            <li><a href="analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
+            <li><a href="subsidy.html" class="active"><i class="fa-solid fa-building-columns"></i> Subsidies</a></li>
+            <li><a href="gamification.html"><i class="fa-solid fa-medal"></i> Achievements</a></li>
+        </ul>
+         <div style="margin-top: auto;">
+            <ul class="nav-menu">
+                <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+                <li><a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div style="margin-bottom: 2rem;">
+            <h2 style="font-size: 1.75rem; color: var(--dark-gray);">Government Subsidy Programs (India)</h2>
+            <p style="color: var(--text-muted);">Discover financial incentives provided by the Central and State governments.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="subsidy-card">
+                <div class="subsidy-badge">National Scheme</div>
+                <h3 style="margin-bottom: 0.5rem;">PM-Surya Ghar Yojana</h3>
+                <p style="font-size: 2rem; font-weight: 700; color: var(--energy-blue); margin-bottom: 0.5rem;">₹78,000 Max</p>
+                <p style="font-size: 0.875rem; color: var(--text-muted);">Direct Central Government subsidy for residential rooftop solar installations.</p>
+                <ul class="req-list">
+                    <li><i class="fa-solid fa-check"></i> ₹30,000 per kW for first 2kW</li>
+                    <li><i class="fa-solid fa-check"></i> ₹18,000 for additional 1kW</li>
+                    <li><i class="fa-solid fa-check"></i> Must use Made-in-India panels (DCR)</li>
+                </ul>
+                <a href="https://pmsuryaghar.gov.in/" target="_blank" class="btn-secondary">Check Eligibility</a>
+            </div>
+
+            <div class="subsidy-card">
+                <h3 style="margin-bottom: 0.5rem;">MSEDCL iSmart Portal</h3>
+                <p style="font-size: 2rem; font-weight: 700; color: var(--eco-green); margin-bottom: 0.5rem;">Up to ₹15,000</p>
+                <p style="font-size: 0.875rem; color: var(--text-muted);">Apply directly through the Maharashtra State Electricity Distribution portal for net-metering.</p>
+                <ul class="req-list">
+                    <li><i class="fa-solid fa-check"></i> Official Mahadiscom Registration</li>
+                    <li><i class="fa-solid fa-check"></i> Track application status online</li>
+                    <li><i class="fa-solid fa-check"></i> Technical feasibility approval</li>
+                </ul>
+                <a href="https://www.mahadiscom.in/en/home/" class="btn-secondary">Apply on iSmart Portal</a>
+            </div>
+               <div class="subsidy-card">
+              <div class="subsidy-badge">National Scheme</div>
+                <h3 style="margin-bottom: 0.5rem;">PM Surya Ghar: Muft Bijli Yojana</h3>
+                <p style="font-size: 1.75rem; font-weight: 700; color: var(--energy-blue); margin-bottom: 0;">₹30,000 - ₹78,000</p>
+                <p style="font-size: 0.875rem; color: var(--text-muted);">The primary central government subsidy for residential rooftop solar (up to 3kW).</p>
+                <ul class="req-list">
+                    <li><i class="fa-solid fa-check"></i> ₹30,000 subsidy for 1kW systems</li>
+                    <li><i class="fa-solid fa-check"></i> ₹60,000 subsidy for 2kW systems</li>
+                    <li><i class="fa-solid fa-check"></i> Max ₹78,000 for 3kW or higher</li>
+                    <li><i class="fa-solid fa-info-circle"></i> guide via ClearTax</li>
+                </ul>
+                <a href="https://www.tatapower.com/blogs/avail-solar-subsidy-in-maharashtra-and-turn-sunlight-into-savings" class="btn-secondary">Check SolarSquare Pune Guide</a>
+            </div>
+
+                 <div class="subsidy-card">
+                        <div class="subsidy-badge" style="background: #E0E7FF; color: #3730A3;">New for 2025</div>
+              <div class="subsidy-badge">National Scheme</div>
+                <h3 style="margin-bottom: 0.5rem;">Maharashtra Smart Solar Scheme 2025</h3>
+                <p style="font-size: 1.75rem; font-weight: 700; color: var(--energy-blue); margin-bottom: 0;">APN Solar Insights</p>
+                <p style="font-size: 0.875rem; color: var(--text-muted);">Latest updates on the 2025 state-led initiatives for high-efficiency panel adoption.</p>
+                 <ul class="req-list">
+                  <li><i class="fa-solid fa-check"></i> Updated eligibility for 2025 installers</li>
+                 <li><i class="fa-solid fa-check"></i> Integration with state component benefits</li>
+                 <li><i class="fa-solid fa-check"></i> Focus on high-efficiency solar modules</li>
+                </ul>
+                <a href="https://apnsolar.com/smart-solar-scheme-maharashtra-2025/" class="btn-secondary">Explore 2025 Scheme</a>
+            </div>
+
+
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

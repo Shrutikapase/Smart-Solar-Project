@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements - SmartSolar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        /* Sidebar styles abbreviated for brevity, same as previous files */
+        .app-container { display: flex; height: 100vh; overflow: hidden; background: var(--bg-body); }
+        .sidebar { width: 260px; background: var(--white); border-right: 1px solid var(--light-gray); display: flex; flex-direction: column; padding: 1.5rem; flex-shrink: 0; }
+        .sidebar-logo { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; margin-bottom: 2.5rem; color: var(--dark-gray); text-decoration: none; }
+        .nav-menu { list-style: none; flex: 1; }
+        .nav-menu li { margin-bottom: 0.25rem; }
+        .nav-menu a { display: flex; align-items: center; gap: 12px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text-muted); border-radius: var(--radius-md); font-weight: 500; }
+        .nav-menu a:hover, .nav-menu a.active { background: var(--energy-blue); color: var(--white); }
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 2rem; }
+        
+        /* Gamification Styles */
+        .level-card { background: linear-gradient(135deg, #2563EB, #1d4ed8); color: var(--white); padding: 2rem; border-radius: var(--radius-lg); margin-bottom: 2rem; display: flex; align-items: center; gap: 2rem; }
+        .level-icon { width: 80px; height: 80px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2.5rem; color: var(--solar-yellow); }
+        .progress-container { flex: 1; }
+        .progress-bar-bg { background: rgba(255,255,255,0.2); height: 12px; border-radius: 99px; overflow: hidden; margin-top: 0.5rem; }
+        .progress-fill { background: var(--solar-yellow); height: 100%; width: 0%; transition: width 1.5s ease-out; }
+        
+        .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.5rem; }
+        .badge-item { background: var(--white); border: 1px solid var(--light-gray); padding: 1.5rem; border-radius: var(--radius-lg); text-align: center; box-shadow: var(--shadow-sm); transition: 0.3s; }
+        .badge-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--solar-yellow); }
+        .badge-icon { width: 60px; height: 60px; background: var(--light-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1rem auto; }
+        .badge-item.earned .badge-icon { background: rgba(255, 193, 7, 0.2); color: #D97706; }
+        .badge-item.locked { opacity: 0.6; filter: grayscale(100%); }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <aside class="sidebar">
+       <a href="dashboard.html" class="sidebar-logo" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; text-decoration: none; padding: 10px 0; margin-bottom: 2rem;">
+        <svg width="70" height="70" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="none" stroke="#FF9800" stroke-width="2"/>
+            <path d="M50 50 L2 50 A48 48 0 0 1 98 50 Z" fill="url(#sunGradient)"/>
+            <path d="M50 10 L54 25 L65 15 L62 30 L78 25 L68 38 L88 42 L70 45 L90 55" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M50 10 L46 25 L35 15 L38 30 L22 25 L32 38 L12 42 L30 45 L10 55" stroke="white" stroke-width="1.5" fill="none"/>
+            <text x="50" y="38" font-family="Arial" font-size="12" font-weight="bold" fill="#1A1A2E" text-anchor="middle">S</text>
+            <path d="M2 50 Q50 40 98 50 L98 60 Q50 50 2 60 Z" fill="#8BC34A"/>
+            <path d="M2 60 A48 48 0 0 0 50 98 A48 48 0 0 0 98 60 Q50 75 2 60 Z" fill="#1A1A2E"/>
+            <defs>
+                <linearGradient id="sunGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFD54F;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#F57C00;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+        </svg>
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            <span style="color: #1A1A2E; font-size: 14px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;">Smart Solar</span>
+            <span style="color: #FF9800; font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-top: -2px;">System</span>
+        </div>
+    </a>
+       <ul class="nav-menu">
+            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="calculator.html"><i class="fa-solid fa-calculator"></i> Calculator</a></li>
+            <li><a href="analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
+            <li><a href="subsidy.html"><i class="fa-solid fa-building-columns"></i> Subsidies</a></li>
+            <li><a href="gamification.html" class="active"><i class="fa-solid fa-medal"></i> Achievements</a></li>
+            <li><a href="leaderboard.html"><i class="fa-solid fa-trophy"></i> Leaderboard</a></li>
+        </ul>
+           <div style="margin-top: auto;">
+            <ul class="nav-menu">
+                <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+                <li><a href="login.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    
+    <main class="main-content">
+        <h2 style="margin-bottom: 1.5rem;">Your Solar Energy Score</h2>
+
+        <div class="level-card">
+            <div class="level-icon"><i class="fa-solid fa-crown"></i></div>
+            <div class="progress-container">
+                <h3 style="margin: 0 0 0.25rem 0; color: var(--white);">Level: Green Champion</h3>
+                <p style="color: rgba(255,255,255,0.8); margin: 0 0 1rem 0;">2,450 Energy Points Earned</p>
+                <div style="display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 500;">
+                    <span>Progress to 'Energy Hero'</span>
+                    <span>80%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill" id="levelProgress" data-target="80%"></div>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 1rem;">Earned Badges</h3>
+        <div class="badges-grid">
+            <div class="badge-item earned">
+                <div class="badge-icon"><i class="fa-solid fa-certificate"></i></div>
+                <h4 style="margin-bottom: 0.25rem;">100 kWh Generater</h4>
+                <p style="font-size: 0.75rem; margin:0;">Generated over 100 kWh total.</p>
+            </div>
+            <div class="badge-item earned">
+                <div class="badge-icon" style="color: var(--eco-green); background: rgba(46, 204, 113, 0.2);"><i class="fa-solid fa-leaf"></i></div>
+                <h4 style="margin-bottom: 0.25rem;">Carbon Saver</h4>
+                <p style="font-size: 0.75rem; margin:0;">Offset 50kg of CO2 emissions.</p>
+            </div>
+            <div class="badge-item earned">
+                <div class="badge-icon" style="color: var(--energy-blue); background: rgba(37, 99, 235, 0.2);"><i class="fa-solid fa-plug-circle-minus"></i></div>
+                <h4 style="margin-bottom: 0.25rem;">Low Grid Usage</h4>
+                <p style="font-size: 0.75rem; margin:0;">3 days under 5 kWh grid pull.</p>
+            </div>
+            <div class="badge-item locked">
+                <div class="badge-icon"><i class="fa-solid fa-lock"></i></div>
+                <h4 style="margin-bottom: 0.25rem;">1 MWh Milestone</h4>
+                <p style="font-size: 0.75rem; margin:0;">Generate 1 Megawatt-hour.</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../static/js/gamification.js"></script>
+</body>
+</html>
+

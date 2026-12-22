@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Leaderboard - SmartSolar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        .app-container { display: flex; height: 100vh; overflow: hidden; background: var(--bg-body); }
+        .sidebar { width: 260px; background: var(--white); border-right: 1px solid var(--light-gray); display: flex; flex-direction: column; padding: 1.5rem; flex-shrink: 0; }
+        .sidebar-logo { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; margin-bottom: 2.5rem; color: var(--dark-gray); text-decoration: none; }
+        .nav-menu { list-style: none; flex: 1; }
+        .nav-menu li { margin-bottom: 0.25rem; }
+        .nav-menu a { display: flex; align-items: center; gap: 12px; padding: 0.75rem 1rem; text-decoration: none; color: var(--text-muted); border-radius: var(--radius-md); font-weight: 500; }
+        .nav-menu a:hover, .nav-menu a.active { background: var(--energy-blue); color: var(--white); }
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 2rem; }
+        
+        /* Leaderboard Table Styles */
+        .leaderboard-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--light-gray); box-shadow: var(--shadow-sm); overflow: hidden; }
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { padding: 1.25rem 1.5rem; text-align: left; border-bottom: 1px solid var(--light-gray); }
+        .data-table th { background: var(--light-gray); color: var(--dark-gray); font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .data-table tr:hover { background: var(--bg-body); }
+        .data-table tr.current-user { background: rgba(37, 99, 235, 0.05); }
+        
+        .rank { font-weight: 700; font-size: 1.1rem; }
+        .rank-1 { color: #F59E0B; } /* Gold */
+        .rank-2 { color: #9CA3AF; } /* Silver */
+        .rank-3 { color: #B45309; } /* Bronze */
+        
+        .user-info { display: flex; align-items: center; gap: 1rem; font-weight: 500; color: var(--dark-gray); }
+        .user-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <aside class="sidebar">
+        <a href="dashboard.html" class="sidebar-logo" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; text-decoration: none; padding: 10px 0; margin-bottom: 2rem;">
+            <svg width="70" height="70" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="none" stroke="#FF9800" stroke-width="2"/>
+                <path d="M50 50 L2 50 A48 48 0 0 1 98 50 Z" fill="url(#sunGradient)"/>
+                <path d="M50 10 L54 25 L65 15 L62 30 L78 25 L68 38 L88 42 L70 45 L90 55" stroke="white" stroke-width="1.5" fill="none"/>
+                <path d="M50 10 L46 25 L35 15 L38 30 L22 25 L32 38 L12 42 L30 45 L10 55" stroke="white" stroke-width="1.5" fill="none"/>
+                <text x="50" y="38" font-family="Arial" font-size="12" font-weight="bold" fill="#1A1A2E" text-anchor="middle">S</text>
+                <path d="M2 50 Q50 40 98 50 L98 60 Q50 50 2 60 Z" fill="#8BC34A"/>
+                <path d="M2 60 A48 48 0 0 0 50 98 A48 48 0 0 0 98 60 Q50 75 2 60 Z" fill="#1A1A2E"/>
+                <defs>
+                    <linearGradient id="sunGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FFD54F;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#F57C00;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <span style="color: #1A1A2E; font-size: 14px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;">Smart Solar</span>
+                <span style="color: #FF9800; font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-top: -2px;">System</span>
+            </div>
+        </a>
+        
+        <ul class="nav-menu">
+            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="calculator.html"><i class="fa-solid fa-calculator"></i> Calculator</a></li>
+            <li><a href="analytics.html"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
+            <li><a href="subsidy.html"><i class="fa-solid fa-building-columns"></i> Subsidies</a></li>
+            <li><a href="gamification.html"><i class="fa-solid fa-medal"></i> Achievements</a></li>
+            <li><a href="leaderboard.html" class="active"><i class="fa-solid fa-trophy"></i> Leaderboard</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div style="margin-bottom: 2rem;">
+            <h2>Community Leaderboard</h2>
+            <p>Top solar energy producers in your local grid area this month.</p>
+        </div>
+
+        <div class="leaderboard-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>User</th>
+                        <th>Level</th>
+                        <th>Energy Generated</th>
+                        <th>Points Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="rank rank-1">#1</td>
+                        <td>
+                            <div class="user-info">
+                                <img src="https://ui-avatars.com/api/?name=Sarah+J&background=F59E0B&color=fff" class="user-avatar" alt="User">
+                                Sarah Jenkins
+                            </div>
+                        </td>
+                        <td>Energy Hero</td>
+                        <td>845 kWh</td>
+                        <td style="font-weight: 600; color: var(--energy-blue);">9,200</td>
+                    </tr>
+                    <tr>
+                        <td class="rank rank-2">#2</td>
+                        <td>
+                            <div class="user-info">
+                                <img src="https://ui-avatars.com/api/?name=Mike+T&background=9CA3AF&color=fff" class="user-avatar" alt="User">
+                                Mike Torres
+                            </div>
+                        </td>
+                        <td>Green Champion</td>
+                        <td>790 kWh</td>
+                        <td style="font-weight: 600; color: var(--energy-blue);">8,850</td>
+                    </tr>
+                    <tr class="current-user">
+                        <td class="rank rank-3">#3</td>
+                        <td>
+                            <div class="user-info">
+                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=2563EB&color=fff" class="user-avatar" alt="User">
+                                John Doe (You)
+                            </div>
+                        </td>
+                        <td>Green Champion</td>
+                        <td>710 kWh</td>
+                        <td style="font-weight: 600; color: var(--energy-blue);">8,100</td>
+                    </tr>
+                    <tr>
+                        <td class="rank" style="color: var(--text-muted);">#4</td>
+                        <td>
+                            <div class="user-info">
+                                <img src="https://ui-avatars.com/api/?name=Emma+W&background=10B981&color=fff" class="user-avatar" alt="User">
+                                Emma Wright
+                            </div>
+                        </td>
+                        <td>Solar Saver</td>
+                        <td>650 kWh</td>
+                        <td style="font-weight: 600; color: var(--energy-blue);">7,400</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

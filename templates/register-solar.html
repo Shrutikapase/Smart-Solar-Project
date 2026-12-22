@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Solar System - SmartSolar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        .reg-container { max-width: 700px; margin: 3rem auto; padding: 0 1.5rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; }
+        .form-group input, .form-group select { width: 100%; padding: 0.75rem; border: 1px solid var(--light-gray); border-radius: var(--radius-md); outline: none; }
+    </style>
+</head>
+<body>
+
+    <div class="reg-container">
+        <h2 style="margin-bottom: 0.5rem; text-align: center;">Set Up Your Energy Dashboard</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">Tell us about your existing system so we can track your generation accurately.</p>
+
+        <div class="card">
+            <form action="/register-solar" method="POST">
+                <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--light-gray); padding-bottom: 0.5rem;">Account Details</h3>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Location (City, State)</label>
+                    <input type="text" name="city" placeholder="Austin, TX" required>
+                </div>
+
+                <h3 style="margin: 2rem 0 1.5rem 0; border-bottom: 1px solid var(--light-gray); padding-bottom: 0.5rem;">System Specifications</h3>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>System Size (kW)</label>
+                        <input type="number" step="0.1" name="system_size" placeholder="e.g. 5.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Installation Year</label>
+                        <input type="number" name="installation_year" placeholder="2022" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Panel Type (Optional)</label>
+                    <select name="panel_type">
+                        <option value="">Select Type...</option>
+                        <option value="monocrystalline">Monocrystalline</option>
+                        <option value="polycrystalline">Polycrystalline</option>
+                        <option value="thinfilm">Thin-Film</option>
+                    </select>
+                </div>
+
+                <h3 style="margin: 2rem 0 1.5rem 0; border-bottom: 1px solid var(--light-gray); padding-bottom: 0.5rem;">Meter Connection Setup</h3>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Solar Generation Meter ID/IP</label>
+                        <input type="text" name="generation_meter_id" placeholder="INV-849201">
+                    </div>
+                    <div class="form-group">
+                        <label>Grid Consumption Meter ID/IP</label>
+                        <input type="text" name="grid_meter_id" placeholder="MTR-293847">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 2rem; padding: 1rem;">Connect & Go to Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

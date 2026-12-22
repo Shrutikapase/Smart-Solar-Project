@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Solar Platform</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base Reset & Variables */
+        :root {
+            --text-main: #111827;
+            --text-muted: #4B5563;
+            --blue-accent: #2563EB;
+            --green-accent: #10B981;
+            --gradient-primary: linear-gradient(135deg, #2563EB 0%, #10B981 100%);
+            --bg-light: #F9FAFB;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid #F3F4F6;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, #A7F3D0, #FDE68A);
+            color: #047857;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .login-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .login-link:hover {
+            color: var(--text-main);
+        }
+
+        /* Buttons */
+        .btn-gradient {
+            background: var(--gradient-primary);
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: opacity 0.2s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gradient:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--blue-accent);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            display: inline-block;
+            border: 1px solid var(--blue-accent);
+            transition: background 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            font-weight: 700;
+            margin: 0 0 1.5rem 0;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0 0 2.5rem 0;
+            max-width: 90%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 24px;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            aspect-ratio: 4/3;
+        }
+
+        /* Generic Section Styles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 5%;
+            background: var(--bg-light);
+        }
+
+        .features-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 2rem; 
+            max-width: 1200px; 
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white; 
+            padding: 2.5rem 2rem; 
+            border-radius: 16px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02); 
+            text-align: left; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #F3F4F6;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+
+        /* How It Works Section */
+        .steps-section {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: var(--bg-light);
+            border-radius: 16px;
+        }
+
+        .step-number {
+            background: var(--gradient-primary);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Bottom CTA Section */
+        .cta-section {
+            padding: 5rem 5%;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--blue-accent);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        
+        .btn-white:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: #9CA3AF;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-brand {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-links a {
+            color: #9CA3AF;
+            font-size: 1.25rem;
+            margin-left: 1rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                padding: 3rem 5%;
+                gap: 3rem;
+                text-align: center;
+            }
+            .hero-content p {
+                margin: 0 auto 2.5rem auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .step-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">
+                <i class="fa-regular fa-sun"></i>
+            </div>
+            SmartSolar
+        </a>
+        <div class="nav-actions">
+            <a href="login.html" class="login-link">Login</a>
+            <a href="register-type.html" class="btn-gradient">Get Started</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Optimize Your Solar Energy & Save More</h1>
+                <p>
+                    Track your solar generation, analyze savings, and join a community of sustainable energy enthusiasts. Make the switch to solar or optimize your existing system today.
+                </p>
+                <div class="hero-buttons">
+                    <a href="register-type.html" class="btn-gradient">
+                        Start Free Trial <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="calculator.html" class="btn-outline">
+                        Solar Calculator
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image-container">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Solar panels on a bright day">
+            </div>
+        </section>
+
+        <section class="features-section">
+            <h2 class="section-title">Everything You Need</h2>
+            <p class="section-subtitle">Powerful tools designed to help you monitor, manage, and maximize your renewable energy setup.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div style="width: 56px; height: 56px; background: #EFF6FF; color: #2563EB; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Real-time Analytics</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Monitor your solar generation and energy consumption in real-time. Identify patterns and optimize your daily usage to maximize savings.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div style="width: 56px; height: 56px; background: #ECFDF5; color: #10B981; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Eco-Tracking Impact</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Track your carbon footprint reduction and see the tangible environmental impact of your solar energy system with gamified rewards.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div style="width: 56px; height: 56px; background: #FFFBEB; color: #F59E0B; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Smart Calculator</h3>
+                    <p style="color: var(--text-muted); margin: 0;">Calculate potential savings, estimate payback periods, and discover available government subsidies in your local area easily.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="steps-section">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Get your solar analytics up and running in just three simple steps.</p>
+
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h3 style="font-size: 1.25rem; margin: 0 0 0.5rem 0;">Create Your Account</h3>
+                        <p style="color: var(--text-muted); margin: 0;">Sign up for free. Tell us whether you already have solar panels installed or if you're looking to calculate your home's potential.</p>
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h3 style="font-size: 1.25rem; margin: 0 0 0.5rem 0;">Connect Your Inverter</h3>
+                        <p style="color: var(--text-muted); margin: 0;">Securely link your existing solar hardware (like Enphase, SolarEdge, or Tesla) to automatically pull your generation data.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h3 style="font-size: 1.25rem; margin: 0 0 0.5rem 0;">Track & Optimize</h3>
+                        <p style="color: var(--text-muted); margin: 0;">View your personalized dashboard, track your carbon offset, and discover behavioral changes to lower your grid usage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to take control of your energy?</h2>
+                <p>Join thousands of homeowners who are maximizing their solar ROI and helping the planet.</p>
+                <a href="register-type.html" class="btn-white">Create Your Free Account</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fa-regular fa-sun" style="color: #FDE68A;"></i> SmartSolar
+            </div>
+            
+            <div style="font-size: 0.875rem;">
+                &copy; 2024 Smart Solar Platform. All rights reserved.
+            </div>
+
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

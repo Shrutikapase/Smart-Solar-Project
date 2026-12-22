@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Solar System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        .auth-container { max-width: 400px; margin: 4rem auto; }
+        .input-group { margin-bottom: 1.2rem; text-align: left; }
+        .input-group label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; }
+        .input-group input { width: 100%; padding: 0.75rem; border: 1px solid var(--light-gray); border-radius: var(--radius-md); outline: none; transition: 0.3s; }
+        .input-group input:focus { border-color: var(--energy-blue); }
+        .divider { display: flex; align-items: center; text-align: center; margin: 1.5rem 0; color: var(--text-muted); font-size: 0.875rem; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--light-gray); }
+        .divider:not(:empty)::before { margin-right: .25em; }
+        .divider:not(:empty)::after { margin-left: .25em; }
+        .btn-google { width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: var(--white); border: 1px solid var(--light-gray); color: var(--dark-gray); }
+        .btn-google:hover { background: var(--light-gray); }
+    </style>
+</head>
+<body style="align-items: center; justify-content: center;">
+
+    <div class="auth-container">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <a href="dashboard.html" class="sidebar-logo" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; text-decoration: none; padding: 10px 0; margin-bottom: 2rem;">
+        <svg width="70" height="70" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="48" fill="none" stroke="#FF9800" stroke-width="2"/>
+            <path d="M50 50 L2 50 A48 48 0 0 1 98 50 Z" fill="url(#sunGradient)"/>
+            <path d="M50 10 L54 25 L65 15 L62 30 L78 25 L68 38 L88 42 L70 45 L90 55" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M50 10 L46 25 L35 15 L38 30 L22 25 L32 38 L12 42 L30 45 L10 55" stroke="white" stroke-width="1.5" fill="none"/>
+            <text x="50" y="38" font-family="Arial" font-size="12" font-weight="bold" fill="#1A1A2E" text-anchor="middle">S</text>
+            <path d="M2 50 Q50 40 98 50 L98 60 Q50 50 2 60 Z" fill="#8BC34A"/>
+            <path d="M2 60 A48 48 0 0 0 50 98 A48 48 0 0 0 98 60 Q50 75 2 60 Z" fill="#1A1A2E"/>
+            <defs>
+                <linearGradient id="sunGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFD54F;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#F57C00;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+        </svg>
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            <span style="color: #1A1A2E; font-size: 14px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;">Smart Solar</span>
+            <span style="color: #FF9800; font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-top: -2px;">System</span>
+        </div>
+    </a>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <h2>Welcome Back</h2>
+            <p>Log in to your energy dashboard</p>
+
+            <form action="dashboard.html" method="GET" style="margin-top: 1.5rem;">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <div style="text-align: right; margin-bottom: 1.5rem;">
+                    <a href="#" style="font-size: 0.875rem; color: var(--energy-blue); text-decoration: none;">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+            </form>
+
+            <div class="divider">OR</div>
+
+            <button class="btn btn-google">
+                <i class="fa-brands fa-google" style="color: #DB4437;"></i> Login with Google
+            </button>
+        </div>
+
+        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem;">
+            New user? <a href="register-type.html" style="color: var(--energy-blue); font-weight: 600; text-decoration: none;">Create account</a>
+        </p>
+    </div>
+
+</body>
+</html>
